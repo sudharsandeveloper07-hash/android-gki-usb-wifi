@@ -245,9 +245,16 @@ jobs:
             *)    : ;;
           esac
 
+          ./scripts/config --file out/.config \
+            -d MAC80211_MESH \
+            -d MAC80211_DEBUGFS \
+            -d CFG80211_WEXT \
+            -d CFG80211_DEBUGFS \
+            -d NL80211_TESTMODE
+
           make $MAKE_ARGS olddefconfig
           echo "--- result ---"
-          grep -E "CONFIG_(CFG80211=|MAC80211=|MT76|RT2X00|RT2800|ATH9K|RTL8XXXU|DEBUG_INFO_BTF|LTO_CLANG)" out/.config || true
+          grep -E "CONFIG_(CFG80211=|MAC80211=|MAC80211_MESH|MAC80211_DEBUGFS|CFG80211_WEXT|CFG80211_DEBUGFS|NL80211_TESTMODE|MT76|RT2X00|RT2800|ATH9K|RTL8XXXU|DEBUG_INFO_BTF|LTO_CLANG)" out/.config || true
 
       - name: Prepare kernel for external modules
         working-directory: ks
